@@ -183,7 +183,9 @@ uv run pytest --cov                        # the test suite with coverage
 - **Agent**: task completion over the 12 tasks, run against a scratch database reset to the
   sample data (changes are proposed, never approved).
 
-See [docs/learning-log/phase-8.md](docs/learning-log/phase-8.md).
+See [docs/learning-log/phase-8.md](docs/learning-log/phase-8.md). When OpenAI retired
+gpt-5-mini, this suite checked its replacement and caught one regression:
+[docs/model-upgrade.md](docs/model-upgrade.md).
 
 ## Running it in Docker
 
