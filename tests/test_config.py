@@ -29,8 +29,9 @@ def test_the_chat_model_is_built_from_settings_without_a_network_call():
     from servicedesk.agent.llm import get_chat_model
 
     openai = get_chat_model(Settings(_env_file=None, openai_api_key="sk-test"))
-    assert isinstance(openai, ChatOpenAI) and openai.model_name == "gpt-5-mini"
+    assert isinstance(openai, ChatOpenAI) and openai.model_name == "gpt-5.4-mini"
     assert openai.reasoning_effort == "low" and openai.max_retries == 2
+    assert openai.use_responses_api  # tools + reasoning together (see agent/llm.py)
 
     azure = get_chat_model(
         Settings(

@@ -2,8 +2,10 @@
 
 Measured numbers, where the time goes, and what to change as the load or the knowledge base
 grows. All figures are from a laptop (Windows 11, Docker Desktop) with the sample KB
-(19 documents, 108 chunks), gpt-5-mini (`LLM_REASONING_EFFORT=low`) and
-text-embedding-3-small, on 22–23 November 2026. Treat them as orders of magnitude.
+(19 documents, 108 chunks), `LLM_REASONING_EFFORT=low` and text-embedding-3-small. Search
+and container figures are from 22–23 November 2026; answer and agent figures are from
+gpt-5.4-mini on 27 December 2026 (gpt-5-mini figures: [model-upgrade.md](model-upgrade.md)).
+Treat them as orders of magnitude.
 
 ## Measured
 
@@ -29,8 +31,8 @@ time**, and its tail (p95) is the provider's, not ours.
 
 | Operation | Mean | p95 | Tokens per call |
 |---|---|---|---|
-| `/ask` (retrieve + one structured LLM call) | 3.8 s | 5.7 s | ~1,200 (42,897 over 36 model calls) |
-| agent turn (`/chat`, one or more model calls + tools) | 7.1 s | 15.9 s | ~4,800 (57,314 over 12 tasks) |
+| `/ask` (retrieve + one structured LLM call) | 1.8 s | 3.1 s | ~1,050 (37,975 over 36 model calls) |
+| agent turn (`/chat`, one or more model calls + tools) | 4.8 s | 8.6 s | ~3,400 (40,705 over 12 tasks) |
 
 Out-of-scope questions below the similarity threshold are refused **without** a chat-model
 call (only the embedding), so they cost ~200 ms and almost nothing.

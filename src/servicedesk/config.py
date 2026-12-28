@@ -33,7 +33,7 @@ class Settings(BaseSettings):
 
     # OpenAI
     openai_api_key: SecretStr | None = None
-    openai_chat_model: str = "gpt-5-mini"
+    openai_chat_model: str = "gpt-5.4-mini"
     openai_embedding_model: str = "text-embedding-3-small"
 
     # Azure OpenAI
@@ -57,8 +57,8 @@ class Settings(BaseSettings):
     # Measured with text-embedding-3-small on our KB: on-topic questions 0.49-0.77,
     # off-topic 0.08-0.28. Re-measure if you change the embedding model.
     rag_min_similarity: float = 0.35
-    # gpt-5 family: "minimal" | "low" | "medium" | "high". Leave empty for models without
-    # reasoning (e.g. gpt-4o-mini), which reject the parameter.
+    # gpt-5 family: "none" | "low" | "medium" | "high" (supported values vary by model).
+    # Leave empty for models without reasoning (e.g. gpt-4o-mini), which reject the parameter.
     llm_reasoning_effort: str | None = "low"
     llm_timeout_seconds: float = 60
 

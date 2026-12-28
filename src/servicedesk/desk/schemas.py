@@ -164,7 +164,12 @@ class SearchTicketsInput(StrictInput):
     priority: Priority | None = None
     service: ServiceName | None = None
     text: Annotated[str, Field(max_length=100), BeforeValidator(_single_line)] | None = Field(
-        None, description="Words to look for in the title or description."
+        None,
+        description=(
+            "Exact text to look for in the title or description (a substring match: "
+            "'disconnecting' doesn't find 'disconnects'). Leave it out when checking for an "
+            "existing ticket: filter by requester and service instead."
+        ),
     )
     limit: int = Field(10, ge=1, le=50)
 
